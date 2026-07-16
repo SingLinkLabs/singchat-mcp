@@ -1,5 +1,7 @@
 # SingChat MCP
 
+**English** | [简体中文](./README.zh-CN.md)
+
 > Free live chat + AI support agent for your website. Set it up from **Claude Code, Cursor, ChatGPT, or Grok**. No signup.
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-org.singchat%2Fsingchat-6E56CF)](https://registry.modelcontextprotocol.io/?search=org.singchat)
