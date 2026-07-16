@@ -2,7 +2,7 @@
 
 [English](./README.md) | **简体中文**
 
-> 给你网站的免费在线客服 + AI 客服助手。在 **Claude Code、Cursor、ChatGPT、Grok** 里一句话搭好。无需注册。
+> 给你网站的免费在线客服 + AI 客服助手。在 **Claude Code、Cursor、ChatGPT、Grok、Gemini** 里一句话搭好。无需注册。
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-org.singchat%2Fsingchat-6E56CF)](https://registry.modelcontextprotocol.io/?search=org.singchat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -23,7 +23,7 @@ SingChat MCP 让任何支持 MCP 的 AI 助手都能创建一个免费的 SingCh
 claude mcp add --transport http singchat https://mcp.singchat.org
 ```
 
-然后直接对助手说：*「帮我的网站配好 SingChat。」* 它会执行 `singchat_setup`，自动开一个免费工作区，并返回一段可直接粘贴的嵌入代码和你的 API key。
+然后直接对助手说：*「帮我的网站配好 SingChat。」* 它会执行 `singchat_setup`，自动开一个免费工作区,并在对话里**直接把可登录后台的账号密码交给你**（登录邮箱 + 临时密码 + 登录地址），外加一段可直接粘贴的嵌入代码和你的 API key。用这些信息在 https://singchat.org/login 登录就能进完整后台，之后在「设置」里改成自己的邮箱和密码。全程 AI 搞定，不用填注册表单。
 
 ### Cursor
 
@@ -47,11 +47,29 @@ claude mcp add --transport http singchat https://mcp.singchat.org
 
 进 `grok.com/connectors`，点 **New Connector**、**Custom**，粘贴上面的地址即可。Grok 会自动发现工具。
 
+### Gemini（Gemini CLI）
+
+把同一个地址加到 Gemini CLI 的 `settings.json` 里的 `mcpServers`：
+
+```json
+{
+  "mcpServers": {
+    "singchat": {
+      "url": "https://mcp.singchat.org"
+    }
+  }
+}
+```
+
+Gemini 手机/网页版目前还没有「添加 MCP」的按钮，所以走 Gemini CLI。
+
 ### 只支持 stdio 的客户端
 
 ```bash
 npx mcp-remote https://mcp.singchat.org
 ```
+
+> **不只是命令行。** MCP 就是一个 HTTPS 地址，凡是支持 MCP 的客户端都能用，包括 **Claude 桌面版（Mac/Windows）**、**ChatGPT 桌面版**、**claude.ai 网页版**、**ChatGPT 网页版**。地址都是同一个：`https://mcp.singchat.org`。
 
 ---
 
@@ -61,7 +79,7 @@ npx mcp-remote https://mcp.singchat.org
 
 | 工具 | 作用 |
 | --- | --- |
-| `singchat_setup` | 开一个免费工作区并返回网站嵌入代码（无需注册） |
+| `singchat_setup` | 开一个免费工作区，返回后台登录账号密码、网站嵌入代码和 API key（无需注册） |
 | `get_embed_snippet` | 获取工作区的 HTML / React / Next 嵌入代码 |
 | `claim_account` | 获取认领链接，绑定从编辑器创建的工作区 |
 | `list_conversations` / `get_conversation` | 浏览与读取访客会话 |

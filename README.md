@@ -2,7 +2,7 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-> Free live chat + AI support agent for your website. Set it up from **Claude Code, Cursor, ChatGPT, or Grok**. No signup.
+> Free live chat + AI support agent for your website. Set it up from **Claude Code, Cursor, ChatGPT, Grok, or Gemini**. No signup.
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-org.singchat%2Fsingchat-6E56CF)](https://registry.modelcontextprotocol.io/?search=org.singchat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -23,7 +23,7 @@ Landing page: **https://mcp.singchat.org**
 claude mcp add --transport http singchat https://mcp.singchat.org
 ```
 
-Then just ask your assistant: *"Set up SingChat for my website."* It runs `singchat_setup`, which creates a free workspace and returns a ready-to-paste embed snippet plus your API key.
+Then just ask your assistant: *"Set up SingChat for my website."* It runs `singchat_setup`, which creates a free workspace and hands you, in the chat, a **ready-to-use dashboard login (email + temporary password + login URL)**, a ready-to-paste embed snippet, and your API key. Log in at https://singchat.org/login with those details to reach the full dashboard, then change the email and password under Settings. The whole thing is done by the AI, no signup form.
 
 ### Cursor
 
@@ -47,11 +47,29 @@ Settings, enable **Developer mode**, then add a remote MCP connector with the UR
 
 `grok.com/connectors`, **New Connector**, **Custom**, then paste the URL above. Grok discovers the tools automatically.
 
+### Gemini (Gemini CLI)
+
+Add the same URL to the `mcpServers` block in Gemini CLI's `settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "singchat": {
+      "url": "https://mcp.singchat.org"
+    }
+  }
+}
+```
+
+The consumer Gemini app has no "add MCP" button yet, so use the Gemini CLI.
+
 ### Any stdio-only client
 
 ```bash
 npx mcp-remote https://mcp.singchat.org
 ```
+
+> **Works beyond the command line.** MCP is just an HTTPS endpoint, so it also works wherever the client app supports MCP, including **Claude Desktop (Mac/Windows)**, **ChatGPT desktop**, **claude.ai**, and **ChatGPT on the web**. Use the same URL, `https://mcp.singchat.org`.
 
 ---
 
@@ -61,7 +79,7 @@ Once connected, your assistant gets 17 tools. Every tool acts only on the worksp
 
 | Tool | What it does |
 | --- | --- |
-| `singchat_setup` | Create a free workspace and return your website embed snippet (no signup) |
+| `singchat_setup` | Create a free workspace and return a dashboard login (email + password), the website embed snippet, and an API key (no signup) |
 | `get_embed_snippet` | Get the HTML / React / Next embed code for your workspace |
 | `claim_account` | Get a link to claim a workspace created from your editor |
 | `list_conversations` / `get_conversation` | Browse and read visitor conversations |
