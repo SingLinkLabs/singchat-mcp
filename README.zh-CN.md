@@ -1,6 +1,6 @@
 # SingChat MCP
 
-[English](./README.md) | **简体中文**
+[English](./README.md) | **简体中文** | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Français](./README.fr.md) | [Português](./README.pt.md) | [Español](./README.es.md) | [العربية](./README.ar.md) | [Русский](./README.ru.md) | [ไทย](./README.th.md) | [हिन्दी](./README.hi.md) | [اردو](./README.ur.md)
 
 > 给你网站的免费在线客服 + AI 客服助手。在 **Claude Code、Cursor、ChatGPT、Grok、Gemini** 里一句话搭好。无需注册。
 
@@ -12,6 +12,22 @@
 SingChat MCP 让任何支持 MCP 的 AI 助手都能创建一个免费的 SingChat 工作区、在你的网站放上在线客服挂件，然后管理会话、训练 AI、查看数据统计，全部在你的编辑器或聊天工具里完成。一条命令，零注册。
 
 落地页：**https://mcp.singchat.org**
+
+---
+
+## 产品截图
+
+[![SingChat 在线客服挂件嵌入网页应用的效果](./assets/singchat-live-chat-widget.png)](https://singchat.org)
+*SingChat 在线客服挂件，一段 script 就嵌进真实产品。*
+
+[![SingChat AI 客服助手在挂件里回答客户问题](./assets/singchat-ai-support-agent.png)](https://singchat.org)
+*AI 客服助手即时回答客户问题，需要时无缝转人工。*
+
+[![SingChat 挂件内置帮助中心的自助文章与 FAQ](./assets/singchat-help-center-articles.png)](https://singchat.org)
+*内置帮助中心，把自助文章和 FAQ 直接放进挂件。*
+
+[![SingChat 挂件内的知识库搜索](./assets/singchat-knowledge-base-search.png)](https://singchat.org)
+*即时知识库搜索，访客自己就能找到答案。*
 
 ---
 
@@ -98,7 +114,7 @@ npx mcp-remote https://mcp.singchat.org
 
 - **免费起步、零注册**：`singchat_setup` 会即时开一个真实工作区。
 - **AI 客服助手**：支持爬站 + 问答训练（RAG）、关键词规则、人工转接。
-- **即插即用挂件**：适配任意网站（纯 HTML、React、Next、Flutter），另有 Telegram / WhatsApp 渠道。
+- **全平台接入**：原生 SDK 覆盖 Web、iOS、Android、React Native、Flutter；WebView 全屏客服可嵌进任意手机或桌面 App（一次接入，永久自动更新）；网页一段 script 即可加挂件；另有 Telegram / WhatsApp 渠道。
 - **13 种语言**、白标品牌、托管平台，无需自建。
 
 ## 链接

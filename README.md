@@ -1,6 +1,6 @@
 # SingChat MCP
 
-**English** | [简体中文](./README.zh-CN.md)
+**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Français](./README.fr.md) | [Português](./README.pt.md) | [Español](./README.es.md) | [العربية](./README.ar.md) | [Русский](./README.ru.md) | [ไทย](./README.th.md) | [हिन्दी](./README.hi.md) | [اردو](./README.ur.md)
 
 > Free live chat + AI support agent for your website. Set it up from **Claude Code, Cursor, ChatGPT, Grok, or Gemini**. No signup.
 
@@ -12,6 +12,22 @@
 SingChat MCP lets any MCP-capable AI assistant create a free SingChat workspace, drop a live-chat widget on your website, and then manage conversations, train the AI, and read analytics, all from your editor or chat app. One command, zero signup.
 
 Landing page: **https://mcp.singchat.org**
+
+---
+
+## Screenshots
+
+[![SingChat live chat widget embedded in a web app dashboard](./assets/singchat-live-chat-widget.png)](https://singchat.org)
+*The SingChat live chat widget, embedded in a real product with a single script tag.*
+
+[![SingChat AI support agent answering a customer question in the chat widget](./assets/singchat-ai-support-agent.png)](https://singchat.org)
+*The AI support agent answers customer questions instantly and hands off to a human when needed.*
+
+[![SingChat in-widget help center with self-service articles and FAQ](./assets/singchat-help-center-articles.png)](https://singchat.org)
+*A built-in help center puts self-service articles and FAQ right inside the widget.*
+
+[![SingChat knowledge base search inside the chat widget](./assets/singchat-knowledge-base-search.png)](https://singchat.org)
+*Instant knowledge base search lets visitors find answers on their own.*
 
 ---
 
@@ -98,7 +114,7 @@ Once connected, your assistant gets 17 tools. Every tool acts only on the worksp
 
 - **Free tier, no signup** to start. The `singchat_setup` flow provisions a real workspace instantly.
 - **AI support agent** with website-crawl + Q&A training (RAG), keyword rules, and human handoff.
-- **Drop-in widget** for any site (plain HTML, React, Next, Flutter), plus Telegram / WhatsApp channels.
+- **Embed on any platform.** Native SDKs for Web, iOS, Android, React Native, and Flutter, a full-screen WebView embed that drops SingChat into any mobile or desktop app (connect once, it auto-updates), a one-script-tag web widget for any site, plus Telegram / WhatsApp channels.
 - **13 languages**, white-label branding, and a hosted platform, nothing to self-host.
 
 ## Links
