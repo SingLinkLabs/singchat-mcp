@@ -9,25 +9,9 @@
 
 **Endpoint:** `https://mcp.singchat.org`
 
-O SingChat MCP permite que qualquer assistente de IA compatível com MCP crie um workspace SingChat gratuito, coloque um widget de chat ao vivo no seu site e depois gerencie conversas, treine a IA e leia análises, tudo a partir do seu editor ou aplicativo de chat. Um comando, zero cadastro.
+O SingChat MCP permite que qualquer assistente de IA compatível com MCP crie um workspace SingChat gratuito, coloque um widget de chat ao vivo no seu site e depois gerencie conversas, treine a IA e leia análises, tudo a partir do seu editor ou aplicativo de chat. Um comando para começar; depois reivindique o workspace no navegador para gerenciá-lo.
 
 Página inicial: **https://mcp.singchat.org**
-
----
-
-## Capturas de tela
-
-[![SingChat live chat widget embedded in a web app dashboard](./assets/singchat-live-chat-widget.png)](https://singchat.org)
-*O widget de chat ao vivo do SingChat, incorporado em um produto real com uma única tag de script.*
-
-[![SingChat AI support agent answering a customer question in the chat widget](./assets/singchat-ai-support-agent.png)](https://singchat.org)
-*O agente de suporte com IA responde às perguntas dos clientes instantaneamente e transfere para um humano quando necessário.*
-
-[![SingChat in-widget help center with self-service articles and FAQ](./assets/singchat-help-center-articles.png)](https://singchat.org)
-*Uma central de ajuda integrada coloca artigos de autoatendimento e FAQ dentro do próprio widget.*
-
-[![SingChat knowledge base search inside the chat widget](./assets/singchat-knowledge-base-search.png)](https://singchat.org)
-*A busca instantânea na base de conhecimento permite que os visitantes encontrem respostas por conta própria.*
 
 ---
 
@@ -39,7 +23,7 @@ Página inicial: **https://mcp.singchat.org**
 claude mcp add --transport http singchat https://mcp.singchat.org
 ```
 
-Depois, basta pedir ao seu assistente: *"Configure o SingChat para o meu site."* Ele executa `singchat_setup`, que cria um workspace gratuito e lhe entrega, no chat, um **login do painel pronto para uso (e-mail + senha temporária + URL de login)**, um trecho de incorporação pronto para colar e a sua chave de API. Faça login em https://singchat.org/login com esses dados para acessar o painel completo e depois altere o e-mail e a senha em Configurações. Tudo é feito pela IA, sem formulário de cadastro.
+Depois, peça ao seu assistente: *"Configure o SingChat para o meu site."* `singchat_setup` cria um workspace gratuito e retorna um trecho de incorporação pronto para colar e um link de reivindicação de curta duração e uso único para você abrir no navegador. Abra o link para escolher seus próprios dados de acesso; após a reivindicação, o navegador mostra a chave MCP apenas uma vez. Senhas e chaves de longa duração nunca são retornadas ao modelo nem incluídas na URL. O link expira em 15 minutos. Depois da reivindicação, adicione a chave à configuração do seu cliente MCP no cabeçalho `Authorization: Bearer <MCP key>`; não a cole no chat.
 
 ### Cursor
 
@@ -61,7 +45,7 @@ Nas Configurações, ative o **Modo desenvolvedor** e depois adicione um conecto
 
 ### Grok (xAI)
 
-`grok.com/connectors`, **Novo conector**, **Personalizado**, depois cole a URL acima. O Grok descobre as ferramentas automaticamente.
+`grok.com/connectors`, **New Connector**, **Custom**, depois cole a URL acima. O Grok descobre as ferramentas automaticamente.
 
 ### Gemini (Gemini CLI)
 
@@ -91,18 +75,18 @@ npx mcp-remote https://mcp.singchat.org
 
 ## O que você pode fazer
 
-Depois de conectado, o seu assistente ganha 17 ferramentas. Cada ferramenta atua apenas no workspace vinculado à sua chave de API, nenhum argumento de tenant é aceito.
+Depois de conectado com a sua chave MCP, o seu assistente passa a ter as ferramentas abaixo. Cada ferramenta atua apenas no workspace vinculado à sua chave de API, nenhum argumento de tenant é aceito.
 
 | Ferramenta | O que faz |
 | --- | --- |
-| `singchat_setup` | Cria um workspace gratuito e retorna um login do painel (e-mail + senha), o trecho de incorporação do site e uma chave de API (sem cadastro) |
+| `singchat_setup` | Cria um workspace gratuito e retorna seu trecho de incorporação e um link de reivindicação de curta duração e uso único para você abrir no navegador |
 | `get_embed_snippet` | Obtém o código de incorporação HTML / React / Next para o seu workspace |
-| `claim_account` | Obtém um link para reivindicar um workspace criado a partir do seu editor |
+| `claim_account` | Obtém um novo link de reivindicação para um workspace antigo, ainda não reivindicado, que já tem uma chave de API |
 | `list_conversations` / `get_conversation` | Navega e lê as conversas dos visitantes |
 | `reply_to_conversation` / `resolve_conversation` | Responde ao vivo e fecha os tópicos sem sair do seu editor |
 | `add_knowledge` | Rastreia um site ou adiciona pares de perguntas e respostas para treinar a IA (RAG) |
 | `list_knowledge` / `search_knowledge` | Inspeciona o status do treinamento e recupera o conhecimento |
-| `configure_agent` / `set_keywords` | Ajusta o agente de IA, o modelo, o prompt e as respostas automáticas por palavra-chave |
+| `configure_agent` / `set_keywords` | Ajusta o agente de IA, o modelo e o prompt; adiciona respostas automáticas por palavra-chave (nos planos que as incluem) |
 | `manage_faq` | Cria / atualiza / exclui itens de FAQ |
 | `get_analytics` | Estatísticas de conversas, mensagens e resoluções |
 | `search` / `fetch` | Ferramentas compatíveis com OpenAI para que a mesma URL funcione como um conector do ChatGPT |
@@ -114,8 +98,8 @@ Depois de conectado, o seu assistente ganha 17 ferramentas. Cada ferramenta atua
 
 - **Camada gratuita, sem cadastro** para começar. O fluxo `singchat_setup` provisiona um workspace real instantaneamente.
 - **Agente de suporte com IA** com treinamento por rastreamento de site + perguntas e respostas (RAG), regras de palavra-chave e transferência para humano.
-- **Incorpore em qualquer plataforma.** SDKs nativos para Web, iOS, Android, React Native e Flutter, uma incorporação WebView em tela cheia que coloca o SingChat em qualquer aplicativo mobile ou desktop (conecte uma vez, atualiza sozinho), um widget web de uma única tag de script para qualquer site, além dos canais Telegram / WhatsApp.
-- **13 idiomas**, marca white-label e uma plataforma hospedada, nada para hospedar por conta própria.
+- **Incorpore em qualquer plataforma.** Uma incorporação WebView em tela cheia que coloca o SingChat em qualquer aplicativo mobile ou desktop (conecte uma vez, atualiza sozinho), um widget web de uma única tag de script para qualquer site, além de um canal do Telegram.
+- **50 idiomas**, marca white-label e uma plataforma hospedada, nada para hospedar por conta própria.
 
 ## Links
 

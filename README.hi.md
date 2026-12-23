@@ -9,25 +9,9 @@
 
 **एंडपॉइंट:** `https://mcp.singchat.org`
 
-SingChat MCP किसी भी MCP-सक्षम AI असिस्टेंट को एक मुफ़्त SingChat workspace बनाने, आपकी वेबसाइट पर एक लाइव-चैट विजेट लगाने, और फिर बातचीत प्रबंधित करने, AI को प्रशिक्षित करने, तथा एनालिटिक्स पढ़ने देता है, यह सब आपके एडिटर या चैट ऐप से। एक कमांड, शून्य साइनअप।
+SingChat MCP किसी भी MCP-सक्षम AI असिस्टेंट को एक मुफ़्त SingChat workspace बनाने, आपकी वेबसाइट पर एक लाइव-चैट विजेट लगाने, और फिर बातचीत प्रबंधित करने, AI को प्रशिक्षित करने, तथा एनालिटिक्स पढ़ने देता है, यह सब आपके एडिटर या चैट ऐप से। शुरू करने के लिए एक कमांड काफ़ी है, फिर प्रबंधन के लिए browser में workspace को claim करें।
 
 लैंडिंग पेज: **https://mcp.singchat.org**
-
----
-
-## स्क्रीनशॉट
-
-[![SingChat live chat widget embedded in a web app dashboard](./assets/singchat-live-chat-widget.png)](https://singchat.org)
-*SingChat लाइव चैट विजेट, एक ही स्क्रिप्ट टैग के साथ किसी वास्तविक उत्पाद में एम्बेड किया गया।*
-
-[![SingChat AI support agent answering a customer question in the chat widget](./assets/singchat-ai-support-agent.png)](https://singchat.org)
-*AI सपोर्ट एजेंट ग्राहक के सवालों का तुरंत जवाब देता है और ज़रूरत पड़ने पर बातचीत मानव को सौंप देता है।*
-
-[![SingChat in-widget help center with self-service articles and FAQ](./assets/singchat-help-center-articles.png)](https://singchat.org)
-*एक अंतर्निहित हेल्प सेंटर स्व-सेवा लेख और FAQ को सीधे विजेट के भीतर रखता है।*
-
-[![SingChat knowledge base search inside the chat widget](./assets/singchat-knowledge-base-search.png)](https://singchat.org)
-*तुरंत ज्ञान-आधार खोज विज़िटर को खुद ही जवाब ढूँढने देती है।*
 
 ---
 
@@ -39,7 +23,7 @@ SingChat MCP किसी भी MCP-सक्षम AI असिस्टें
 claude mcp add --transport http singchat https://mcp.singchat.org
 ```
 
-फिर बस अपने असिस्टेंट से कहें: *"मेरी वेबसाइट के लिए SingChat सेट अप करो।"* यह `singchat_setup` चलाता है, जो एक मुफ़्त workspace बनाता है और आपको, चैट में ही, एक **तुरंत उपयोग के लिए तैयार डैशबोर्ड लॉगिन (email + अस्थायी password + लॉगिन URL)**, चिपकाने के लिए तैयार एक embed स्निपेट, और आपकी API key देता है। इन विवरणों के साथ https://singchat.org/login पर लॉगिन करके पूरे डैशबोर्ड तक पहुँचें, फिर Settings में जाकर email और password बदल लें। यह पूरा काम AI करता है, कोई साइनअप फ़ॉर्म नहीं।
+अपने असिस्टेंट से कहें: *"मेरी वेबसाइट के लिए SingChat सेट अप करो।"* `singchat_setup` एक मुफ़्त workspace बनाता है और चिपकाने के लिए तैयार embed स्निपेट के साथ कम समय के लिए मान्य, एक बार उपयोग होने वाला browser claim link लौटाता है। लिंक खोलकर अपनी login जानकारी चुनें; claim पूरा होने पर browser MCP key केवल एक बार दिखाता है। Password और long-lived key कभी model को नहीं लौटाए जाते और URL में नहीं रखे जाते। लिंक 15 मिनट बाद समाप्त हो जाता है। claim के बाद key को अपने MCP client की सेटिंग में `Authorization: Bearer <MCP key>` हेडर के रूप में जोड़ें; इसे चैट में पेस्ट न करें।
 
 ### Cursor
 
@@ -91,18 +75,18 @@ npx mcp-remote https://mcp.singchat.org
 
 ## आप क्या कर सकते हैं
 
-कनेक्ट होने के बाद, आपके असिस्टेंट को 17 टूल मिलते हैं। हर टूल केवल उसी workspace पर काम करता है जो आपकी API key से बंधा है, कोई tenant आर्गुमेंट कभी स्वीकार नहीं किया जाता।
+अपनी MCP key के साथ कनेक्ट होने के बाद, आपके असिस्टेंट को नीचे दिए गए टूल मिलते हैं। हर टूल केवल उसी workspace पर काम करता है जो आपकी API key से बंधा है, कोई tenant आर्गुमेंट कभी स्वीकार नहीं किया जाता।
 
 | टूल | यह क्या करता है |
 | --- | --- |
-| `singchat_setup` | एक मुफ़्त workspace बनाएँ और एक डैशबोर्ड लॉगिन (email + password), वेबसाइट embed स्निपेट, तथा एक API key लौटाएँ (कोई साइनअप नहीं) |
+| `singchat_setup` | एक मुफ़्त workspace बनाएँ और embed स्निपेट के साथ कम समय के लिए मान्य, एक बार उपयोग होने वाला browser claim link लौटाएँ |
 | `get_embed_snippet` | अपने workspace के लिए HTML / React / Next embed कोड प्राप्त करें |
-| `claim_account` | अपने एडिटर से बनाए गए workspace को क्लेम करने के लिए एक लिंक प्राप्त करें |
+| `claim_account` | ऐसे पुराने workspace के लिए नया claim link प्राप्त करें जिसकी API key है लेकिन जिसे अभी claim नहीं किया गया |
 | `list_conversations` / `get_conversation` | विज़िटर बातचीत को ब्राउज़ करें और पढ़ें |
 | `reply_to_conversation` / `resolve_conversation` | अपने एडिटर से बाहर निकले बिना लाइव जवाब दें और थ्रेड बंद करें |
 | `add_knowledge` | AI को प्रशिक्षित करने के लिए किसी वेबसाइट को क्रॉल करें या Q&A जोड़े जोड़ें (RAG) |
 | `list_knowledge` / `search_knowledge` | प्रशिक्षण स्थिति जाँचें और ज्ञान प्राप्त करें |
-| `configure_agent` / `set_keywords` | AI एजेंट, मॉडल, प्रॉम्प्ट, और कीवर्ड स्वतः-जवाब को ट्यून करें |
+| `configure_agent` / `set_keywords` | AI एजेंट, मॉडल और प्रॉम्प्ट को ट्यून करें; कीवर्ड स्वतः-जवाब जोड़ें (केवल उन प्लान में जिनमें यह सुविधा है) |
 | `manage_faq` | FAQ आइटम बनाएँ / अपडेट करें / हटाएँ |
 | `get_analytics` | बातचीत, संदेश, और समाधान आँकड़े |
 | `search` / `fetch` | OpenAI-संगत टूल ताकि वही URL एक ChatGPT connector के रूप में काम करे |
@@ -114,8 +98,8 @@ npx mcp-remote https://mcp.singchat.org
 
 - **मुफ़्त टियर, कोई साइनअप नहीं** शुरू करने के लिए। `singchat_setup` फ़्लो तुरंत एक वास्तविक workspace प्रावधान करता है।
 - **AI सपोर्ट एजेंट** वेबसाइट-क्रॉल + Q&A प्रशिक्षण (RAG), कीवर्ड नियम, और मानव को हस्तांतरण के साथ।
-- **किसी भी प्लेटफ़ॉर्म पर एम्बेड करें।** Web, iOS, Android, React Native, और Flutter के लिए नेटिव SDK, एक फ़ुल-स्क्रीन WebView embed जो SingChat को किसी भी मोबाइल या डेस्कटॉप ऐप में डाल देता है (एक बार कनेक्ट करें, यह अपने आप अपडेट होता है), किसी भी साइट के लिए एक-स्क्रिप्ट-टैग वेब विजेट, साथ ही Telegram / WhatsApp चैनल।
-- **13 भाषाएँ**, व्हाइट-लेबल ब्रांडिंग, और एक होस्टेड प्लेटफ़ॉर्म, स्वयं-होस्ट करने के लिए कुछ नहीं।
+- **किसी भी प्लेटफ़ॉर्म पर एम्बेड करें।** एक फ़ुल-स्क्रीन WebView embed जो SingChat को किसी भी मोबाइल या डेस्कटॉप ऐप में डाल देता है (एक बार कनेक्ट करें, यह अपने आप अपडेट होता है), किसी भी साइट के लिए एक-स्क्रिप्ट-टैग वेब विजेट, साथ ही Telegram चैनल।
+- **50 भाषाएँ**, व्हाइट-लेबल ब्रांडिंग, और एक होस्टेड प्लेटफ़ॉर्म, स्वयं-होस्ट करने के लिए कुछ नहीं।
 
 ## लिंक
 

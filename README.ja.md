@@ -9,25 +9,9 @@
 
 **エンドポイント:** `https://mcp.singchat.org`
 
-SingChat MCP を使うと、MCP に対応したあらゆる AI アシスタントが、無料の SingChat ワークスペースを作成し、ライブチャットのウィジェットをウェブサイトに設置し、さらに会話の管理、AI のトレーニング、分析データの閲覧まで、すべてエディターやチャットアプリから行えます。コマンド 1 つ、サインアップはゼロです。
+SingChat MCP を使うと、MCP に対応したあらゆる AI アシスタントが、無料の SingChat ワークスペースを作成し、ライブチャットのウィジェットをウェブサイトに設置し、さらに会話の管理、AI のトレーニング、分析データの閲覧まで、すべてエディターやチャットアプリから行えます。コマンド 1 つで始められ、ブラウザでワークスペースを引き継ぐ（claim）と管理できるようになります。
 
 ランディングページ: **https://mcp.singchat.org**
-
----
-
-## スクリーンショット
-
-[![SingChat live chat widget embedded in a web app dashboard](./assets/singchat-live-chat-widget.png)](https://singchat.org)
-*SingChat のライブチャットウィジェット。スクリプトタグ 1 つで実際の製品に組み込まれています。*
-
-[![SingChat AI support agent answering a customer question in the chat widget](./assets/singchat-ai-support-agent.png)](https://singchat.org)
-*AI サポートエージェントが顧客の質問に即座に回答し、必要なときは有人対応に引き継ぎます。*
-
-[![SingChat in-widget help center with self-service articles and FAQ](./assets/singchat-help-center-articles.png)](https://singchat.org)
-*組み込みのヘルプセンターにより、セルフサービスの記事や FAQ をウィジェット内にそのまま表示できます。*
-
-[![SingChat knowledge base search inside the chat widget](./assets/singchat-knowledge-base-search.png)](https://singchat.org)
-*即時のナレッジベース検索により、訪問者は自分で答えを見つけられます。*
 
 ---
 
@@ -39,7 +23,7 @@ SingChat MCP を使うと、MCP に対応したあらゆる AI アシスタン�
 claude mcp add --transport http singchat https://mcp.singchat.org
 ```
 
-あとはアシスタントにこう頼むだけです。*「私のウェブサイト向けに SingChat をセットアップして。」* すると `singchat_setup` が実行され、無料のワークスペースが作成されて、チャット内で **すぐに使えるダッシュボードのログイン情報（メールアドレス + 一時パスワード + ログイン URL）**、貼り付けるだけの埋め込みスニペット、そして API キーが渡されます。その情報を使って https://singchat.org/login からログインすると完全なダッシュボードにアクセスでき、その後は設定画面でメールアドレスとパスワードを変更してください。この一連の流れはすべて AI が行い、サインアップフォームはありません。
+アシスタントに *「私のウェブサイト向けに SingChat をセットアップして。」* と頼むと、`singchat_setup` が無料のワークスペースを作成し、貼り付けるだけの埋め込みスニペットと、短時間だけ有効な一度限りのブラウザで開く引き継ぎ（claim）リンクを返します。リンクを開いて自分のログイン情報を設定すると、ブラウザに MCP キーが一度だけ表示されます。パスワードや長期キーがモデルに返されたり、URL に含まれたりすることはありません。リンクの有効期限は 15 分です。引き継ぎ後は、このキーを `Authorization: Bearer <MCP key>` ヘッダーとして MCP クライアントの設定に追加してください。チャットには貼り付けないでください。
 
 ### Cursor
 
@@ -91,18 +75,18 @@ npx mcp-remote https://mcp.singchat.org
 
 ## できること
 
-接続すると、アシスタントは 17 個のツールを使えるようになります。すべてのツールは、あなたの API キーに紐づいたワークスペースに対してのみ動作し、テナントを指定する引数は一切受け付けません。
+MCP キーを設定して接続すると、アシスタントは以下のツールを使えるようになります。すべてのツールは、あなたの API キーに紐づいたワークスペースに対してのみ動作し、テナントを指定する引数は一切受け付けません。
 
 | ツール | 機能 |
 | --- | --- |
-| `singchat_setup` | 無料のワークスペースを作成し、ダッシュボードのログイン情報（メールアドレス + パスワード）、ウェブサイトの埋め込みスニペット、API キーを返します（サインアップ不要） |
+| `singchat_setup` | 無料のワークスペースを作成し、埋め込みスニペットと短時間だけ有効な一度限りのブラウザで開く引き継ぎ（claim）リンクを返します |
 | `get_embed_snippet` | あなたのワークスペース向けの HTML / React / Next 埋め込みコードを取得します |
-| `claim_account` | エディターから作成したワークスペースを認証するためのリンクを取得します |
+| `claim_account` | API キーをお持ちで、まだ引き継ぎ（claim）が済んでいない以前のワークスペース用に、新しいリンクを取得します |
 | `list_conversations` / `get_conversation` | 訪問者との会話を一覧表示して読みます |
 | `reply_to_conversation` / `resolve_conversation` | エディターを離れずに、リアルタイムで返信しスレッドをクローズします |
 | `add_knowledge` | ウェブサイトをクロールするか Q&A ペアを追加して AI をトレーニングします（RAG） |
 | `list_knowledge` / `search_knowledge` | トレーニング状況を確認しナレッジを取得します |
-| `configure_agent` / `set_keywords` | AI エージェント、モデル、プロンプト、キーワード自動返信を調整します |
+| `configure_agent` / `set_keywords` | AI エージェント、モデル、プロンプトを調整し、キーワード自動返信を追加します（対応プランのみ） |
 | `manage_faq` | FAQ 項目の作成 / 更新 / 削除を行います |
 | `get_analytics` | 会話、メッセージ、解決率の統計を取得します |
 | `search` / `fetch` | OpenAI 互換のツールなので、同じ URL が ChatGPT コネクターとしても機能します |
@@ -114,8 +98,8 @@ npx mcp-remote https://mcp.singchat.org
 
 - **無料プラン、サインアップ不要** で始められます。`singchat_setup` のフローが本物のワークスペースを即座にプロビジョニングします。
 - **AI サポートエージェント** は、ウェブサイトのクロール + Q&A トレーニング（RAG）、キーワードルール、有人への引き継ぎに対応します。
-- **あらゆるプラットフォームに埋め込み。** Web、iOS、Android、React Native、Flutter 向けのネイティブ SDK、SingChat をあらゆるモバイルアプリやデスクトップアプリに組み込めるフルスクリーンの WebView 埋め込み（一度つなげば自動更新されます）、あらゆるサイト向けのスクリプトタグ 1 つのウェブウィジェット、さらに Telegram / WhatsApp チャネルを備えています。
-- **13 言語**、ホワイトラベルのブランディング、そしてホスティング型のプラットフォームで、自前でホストするものは何もありません。
+- **あらゆるプラットフォームに埋め込み。** SingChat をあらゆるモバイルアプリやデスクトップアプリに組み込めるフルスクリーンの WebView 埋め込み（一度つなげば自動更新されます）、あらゆるサイト向けのスクリプトタグ 1 つのウェブウィジェット、さらに Telegram チャネルを備えています。
+- **50 言語**、ホワイトラベルのブランディング、そしてホスティング型のプラットフォームで、自前でホストするものは何もありません。
 
 ## リンク
 
